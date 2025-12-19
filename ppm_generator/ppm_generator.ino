@@ -61,20 +61,31 @@ void IRAM_ATTR onPpmTimer(){
 }
 
 void setup(){
+  Serial.begin(9600);
   pinMode(OUTPUT_PIN, OUTPUT);
   timer = timerBegin(0, 80, true);
   timerAttachInterrupt(timer, &onPpmTimer, true);
   timerAlarmWrite(timer, 12000, true);
   timerAlarmEnable(timer);
+  Serial.print("Setup Done");
 }
 
 void loop(){
+
+  if (Serial.available() > 0){
+    String input_data = Serial.readStringUntil('\n');
+    int raw_data = input_data.toInt();
+    Serial.println(raw_data);
+    delay(50);
+
+    channelValue[0] = raw_data;
+    channelValue[1] = 1500;
+    channelValue[2] = 1500;
+    channelValue[3] = 1500;
+  }
   /*    Here you can modify the content of channelValue array and it will be automatically
   picked up by the code and outputted as PPM stream.
   For example:
   */
-  channelValue[0] = 1750;
-  channelValue[1] = 1350;
-  channelValue[2] = 1050;
-  channelValue[3] = 1920;
+
 }
